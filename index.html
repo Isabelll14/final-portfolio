@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -19,10 +18,9 @@
             }
         }
     </script>
-    <script src="script.js"></script>
 
     <style>
-        /* Custom scrollbar */
+        
         ::-webkit-scrollbar {
             width: 10px;
         }
@@ -37,45 +35,75 @@
             background: rgba(168, 81, 110, 0.7);
         }
 
-        /* Smooth scroll */
+        
         html {
             scroll-behavior: smooth;
+        }
+
+        /* Project image hover effect */
+        .project-card {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .project-card img {
+            transition: transform 0.5s ease;
+        }
+        
+        .project-card:hover img {
+            transform: scale(1.1);
+        }
+        
+        .project-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(168, 81, 110, 0.95), transparent);
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+            padding: 1.5rem;
+        }
+        
+        .project-card:hover .project-overlay {
+            transform: translateY(0);
         }
     </style>
 </head>
 <body class="bg-gradient-to-br from-primary to-secondary min-h-screen">
     
-    <!-- Hero Section - Fully Tailwind -->
+    
     <section id="home" class="min-h-screen flex items-center justify-center relative py-8 px-4 lg:py-5">
         <div class="w-full max-w-7xl min-h-[85vh] lg:min-h-[80vh] bg-white/30 backdrop-blur-md rounded-2xl lg:rounded-3xl relative overflow-hidden shadow-2xl">
             
-            <!-- Background Image (Mobile: centered, Desktop: right side) -->
+            
             <div class="absolute inset-0 flex items-end lg:items-center justify-center lg:justify-end z-0">
                 <img src="princess.png" alt="Princess Image" class="h-[80%] lg:h-[110%] w-auto object-cover lg:rounded-r-3xl">
             </div>
 
-            <!-- Dark Overlay for better text readability on mobile -->
+            
             <div class="absolute inset-0 bg-gradient-to-b from-primary/40 via-primary/20 to-transparent lg:bg-gradient-to-r lg:from-primary/60 lg:via-primary/30 lg:to-transparent z-[1]"></div>
 
-            <!-- Navigation -->
+            
             <nav class="flex flex-wrap justify-center lg:justify-start gap-3 lg:gap-4 p-4 lg:p-8 relative z-50 lg:ml-4">
                 <a href="#home" class="px-6 lg:px-8 py-2.5 lg:py-3 rounded-full bg-white/40 backdrop-blur-sm text-dark text-xs lg:text-sm font-medium transition-all duration-300 hover:bg-white/70 hover:-translate-y-1 hover:shadow-lg active:translate-y-0">Home</a>
                 <a href="#about" class="px-6 lg:px-8 py-2.5 lg:py-3 rounded-full bg-white/40 backdrop-blur-sm text-dark text-xs lg:text-sm font-medium transition-all duration-300 hover:bg-white/70 hover:-translate-y-1 hover:shadow-lg active:translate-y-0">About</a>
+                <a href="#projects" class="px-6 lg:px-8 py-2.5 lg:py-3 rounded-full bg-white/40 backdrop-blur-sm text-dark text-xs lg:text-sm font-medium transition-all duration-300 hover:bg-white/70 hover:-translate-y-1 hover:shadow-lg active:translate-y-0">Projects</a>
                 <a href="#service" class="px-6 lg:px-8 py-2.5 lg:py-3 rounded-full bg-white/40 backdrop-blur-sm text-dark text-xs lg:text-sm font-medium transition-all duration-300 hover:bg-white/70 hover:-translate-y-1 hover:shadow-lg active:translate-y-0">Service</a>
                 <a href="#contact" class="px-6 lg:px-8 py-2.5 lg:py-3 rounded-full bg-white/40 backdrop-blur-sm text-dark text-xs lg:text-sm font-medium transition-all duration-300 hover:bg-white/70 hover:-translate-y-1 hover:shadow-lg active:translate-y-0">Contact</a>
             </nav>
 
-            <!-- Instagram Icon -->
+            
             <a href="#" class="absolute top-4 right-4 lg:top-8 lg:right-10 w-9 h-9 lg:w-10 lg:h-10 border-2 border-white/60 rounded-lg lg:rounded-xl flex items-center justify-center cursor-pointer transition-all duration-300 bg-white/20 backdrop-blur-sm hover:bg-white/40 hover:scale-110 hover:rotate-6 z-50">
                 <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 lg:w-6 lg:h-6 fill-white transition-all" viewBox="0 0 24 24">
                     <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
                 </svg>
             </a>
 
-            <!-- Main Content Area -->
+            
             <div class="flex flex-col items-center justify-center lg:items-start lg:justify-center px-6 lg:px-20 py-8 min-h-[500px] lg:min-h-[550px] relative z-20">
                 
-                <!-- Text Content -->
+                
                 <div class="text-center lg:text-left max-w-lg">
                     <h1 class="text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-black text-white leading-none mb-6 lg:mb-8 drop-shadow-2xl">PRINCESS</h1>
                     <p class="text-sm sm:text-base lg:text-lg text-white leading-relaxed drop-shadow-lg">
@@ -86,21 +114,21 @@
                 </div>
             </div>
 
-            <!-- Slider Dots -->
+            
             <div class="absolute bottom-6 lg:bottom-10 left-1/2 -translate-x-1/2 flex gap-2.5 z-50">
                 <div class="w-2.5 h-2.5 rounded-full bg-white/50 cursor-pointer transition-all duration-300 hover:bg-white/80 hover:scale-110"></div>
                 <div class="w-8 h-2.5 rounded-md bg-white"></div>
                 <div class="w-2.5 h-2.5 rounded-full bg-white/50 cursor-pointer transition-all duration-300 hover:bg-white/80 hover:scale-110"></div>
             </div>
 
-            <!-- Arrow Button -->
+            
             <div class="hidden lg:flex absolute right-6 lg:right-8 top-1/2 -translate-y-1/2 w-10 h-10 lg:w-12 lg:h-12 bg-white/40 backdrop-blur-sm rounded-full items-center justify-center cursor-pointer z-50 transition-all duration-300 hover:bg-white/60 hover:scale-110 hover:shadow-xl">
                 <span class="text-white text-2xl lg:text-3xl font-bold">›</span>
             </div>
         </div>
     </section>
 
-    <!-- About Section -->
+    
     <section id="about" class="min-h-screen py-12 lg:py-24 px-4 lg:px-5">
         <div class="max-w-7xl mx-auto bg-white/20 backdrop-blur-md p-6 lg:p-16 rounded-2xl lg:rounded-[30px] shadow-2xl">
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center">
@@ -148,7 +176,128 @@
         </div>
     </section>
 
-    <!-- Service Section (Placeholder) -->
+    
+    <section id="projects" class="min-h-screen py-12 lg:py-24 px-4 lg:px-5">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-8 lg:mb-16">
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-3 lg:mb-4 drop-shadow-lg">My Projects</h2>
+                <p class="text-base sm:text-lg text-white/90">Explore some of my favorite makeup transformations</p>
+            </div>
+
+            
+            <div class="flex flex-wrap justify-center gap-3 mb-8 lg:mb-12">
+                <button onclick="filterProjects('all')" class="filter-btn px-6 py-2.5 rounded-full bg-white text-primary text-sm font-medium transition-all duration-300 hover:bg-white/90 hover:-translate-y-1 hover:shadow-lg">All</button>
+                <button onclick="filterProjects('bridal')" class="filter-btn px-6 py-2.5 rounded-full bg-white/40 text-white text-sm font-medium transition-all duration-300 hover:bg-white/60 hover:-translate-y-1 hover:shadow-lg">Bridal</button>
+                <button onclick="filterProjects('editorial')" class="filter-btn px-6 py-2.5 rounded-full bg-white/40 text-white text-sm font-medium transition-all duration-300 hover:bg-white/60 hover:-translate-y-1 hover:shadow-lg">Editorial</button>
+                <button onclick="filterProjects('glam')" class="filter-btn px-6 py-2.5 rounded-full bg-white/40 text-white text-sm font-medium transition-all duration-300 hover:bg-white/60 hover:-translate-y-1 hover:shadow-lg">Glam</button>
+                <button onclick="filterProjects('natural')" class="filter-btn px-6 py-2.5 rounded-full bg-white/40 text-white text-sm font-medium transition-all duration-300 hover:bg-white/60 hover:-translate-y-1 hover:shadow-lg">Natural</button>
+            </div>
+
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8" id="projectsGrid">
+                
+                <div class="project-card bg-white/20 backdrop-blur-md rounded-2xl lg:rounded-3xl overflow-hidden shadow-xl transition-all duration-300 hover:shadow-2xl hover:-translate-y-2" data-category="bridal">
+                    <div class="relative h-64 sm:h-80 bg-gradient-to-br from-pink-200 to-pink-300 flex items-center justify-center">
+                        <span class="text-6xl">👰</span>
+                        <div class="project-overlay">
+                            <h3 class="text-xl font-bold text-white mb-2">Classic Bridal Look</h3>
+                            <p class="text-sm text-white/90">Elegant and timeless bridal makeup with soft glam finish</p>
+                        </div>
+                    </div>
+                </div>
+
+                
+                <div class="project-card bg-white/20 backdrop-blur-md rounded-2xl lg:rounded-3xl overflow-hidden shadow-xl transition-all duration-300 hover:shadow-2xl hover:-translate-y-2" data-category="editorial">
+                    <div class="relative h-64 sm:h-80 bg-gradient-to-br from-purple-200 to-purple-300 flex items-center justify-center">
+                        <span class="text-6xl">📸</span>
+                        <div class="project-overlay">
+                            <h3 class="text-xl font-bold text-white mb-2">Fashion Editorial</h3>
+                            <p class="text-sm text-white/90">Bold and artistic makeup for magazine photoshoot</p>
+                        </div>
+                    </div>
+                </div>
+
+                
+                <div class="project-card bg-white/20 backdrop-blur-md rounded-2xl lg:rounded-3xl overflow-hidden shadow-xl transition-all duration-300 hover:shadow-2xl hover:-translate-y-2" data-category="glam">
+                    <div class="relative h-64 sm:h-80 bg-gradient-to-br from-amber-200 to-amber-300 flex items-center justify-center">
+                        <span class="text-6xl">✨</span>
+                        <div class="project-overlay">
+                            <h3 class="text-xl font-bold text-white mb-2">Evening Glam</h3>
+                            <p class="text-sm text-white/90">Dramatic smokey eyes with luxurious highlight</p>
+                        </div>
+                    </div>
+                </div>
+
+                
+                <div class="project-card bg-white/20 backdrop-blur-md rounded-2xl lg:rounded-3xl overflow-hidden shadow-xl transition-all duration-300 hover:shadow-2xl hover:-translate-y-2" data-category="natural">
+                    <div class="relative h-64 sm:h-80 bg-gradient-to-br from-green-200 to-green-300 flex items-center justify-center">
+                        <span class="text-6xl">🌿</span>
+                        <div class="project-overlay">
+                            <h3 class="text-xl font-bold text-white mb-2">Natural Beauty</h3>
+                            <p class="text-sm text-white/90">Fresh and dewy everyday makeup look</p>
+                        </div>
+                    </div>
+                </div>
+
+                
+                <div class="project-card bg-white/20 backdrop-blur-md rounded-2xl lg:rounded-3xl overflow-hidden shadow-xl transition-all duration-300 hover:shadow-2xl hover:-translate-y-2" data-category="bridal">
+                    <div class="relative h-64 sm:h-80 bg-gradient-to-br from-rose-200 to-rose-300 flex items-center justify-center">
+                        <span class="text-6xl">💐</span>
+                        <div class="project-overlay">
+                            <h3 class="text-xl font-bold text-white mb-2">Romantic Bridal</h3>
+                            <p class="text-sm text-white/90">Soft pink tones with romantic finish for summer wedding</p>
+                        </div>
+                    </div>
+                </div>
+
+                
+                <div class="project-card bg-white/20 backdrop-blur-md rounded-2xl lg:rounded-3xl overflow-hidden shadow-xl transition-all duration-300 hover:shadow-2xl hover:-translate-y-2" data-category="glam">
+                    <div class="relative h-64 sm:h-80 bg-gradient-to-br from-red-200 to-red-300 flex items-center justify-center">
+                        <span class="text-6xl">💋</span>
+                        <div class="project-overlay">
+                            <h3 class="text-xl font-bold text-white mb-2">Red Carpet Ready</h3>
+                            <p class="text-sm text-white/90">High-glamour makeup for special evening events</p>
+                        </div>
+                    </div>
+                </div>
+
+                
+                <div class="project-card bg-white/20 backdrop-blur-md rounded-2xl lg:rounded-3xl overflow-hidden shadow-xl transition-all duration-300 hover:shadow-2xl hover:-translate-y-2" data-category="editorial">
+                    <div class="relative h-64 sm:h-80 bg-gradient-to-br from-blue-200 to-blue-300 flex items-center justify-center">
+                        <span class="text-6xl">🎨</span>
+                        <div class="project-overlay">
+                            <h3 class="text-xl font-bold text-white mb-2">Creative Art</h3>
+                            <p class="text-sm text-white/90">Avant-garde makeup for artistic photoshoot</p>
+                        </div>
+                    </div>
+                </div>
+
+                
+                <div class="project-card bg-white/20 backdrop-blur-md rounded-2xl lg:rounded-3xl overflow-hidden shadow-xl transition-all duration-300 hover:shadow-2xl hover:-translate-y-2" data-category="natural">
+                    <div class="relative h-64 sm:h-80 bg-gradient-to-br from-yellow-200 to-yellow-300 flex items-center justify-center">
+                        <span class="text-6xl">☀️</span>
+                        <div class="project-overlay">
+                            <h3 class="text-xl font-bold text-white mb-2">Sun-Kissed Glow</h3>
+                            <p class="text-sm text-white/90">Bronzed and radiant summer makeup</p>
+                        </div>
+                    </div>
+                </div>
+
+                
+                <div class="project-card bg-white/20 backdrop-blur-md rounded-2xl lg:rounded-3xl overflow-hidden shadow-xl transition-all duration-300 hover:shadow-2xl hover:-translate-y-2" data-category="glam">
+                    <div class="relative h-64 sm:h-80 bg-gradient-to-br from-indigo-200 to-indigo-300 flex items-center justify-center">
+                        <span class="text-6xl">🌟</span>
+                        <div class="project-overlay">
+                            <h3 class="text-xl font-bold text-white mb-2">Sparkle & Shine</h3>
+                            <p class="text-sm text-white/90">Glittery glam perfect for celebrations</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
     <section id="service" class="min-h-screen py-12 lg:py-24 px-4 lg:px-5 flex items-center justify-center">
         <div class="max-w-7xl mx-auto text-center">
             <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-6 lg:mb-8 drop-shadow-lg">Our Services</h2>
@@ -172,7 +321,7 @@
         </div>
     </section>
 
-    <!-- Contact Section with Form and Submissions Table -->
+    
     <section id="contact" class="min-h-screen py-12 lg:py-24 px-4 lg:px-5">
         <div class="max-w-7xl mx-auto">
             <div class="text-center mb-8 lg:mb-16">
@@ -180,7 +329,7 @@
                 <p class="text-base sm:text-lg text-white/90">Ready to transform your look? Let's create something beautiful together!</p>
             </div>
             
-            <!-- Contact Form -->
+            
             <div class="max-w-2xl mx-auto bg-white/15 backdrop-blur-md p-6 sm:p-8 lg:p-10 rounded-2xl lg:rounded-3xl border border-white/20 shadow-2xl mb-8 lg:mb-12">
                 <h3 class="text-xl sm:text-2xl font-bold text-white mb-6 lg:mb-8 text-center">Contact Form</h3>
                 <form id="contactForm" class="space-y-4 sm:space-y-6">
@@ -227,12 +376,12 @@
                 </form>
             </div>
 
-            <!-- Success Message -->
+            
             <div id="successMessage" class="hidden max-w-2xl mx-auto bg-green-500/20 backdrop-blur-md border border-green-500/50 text-white p-4 sm:p-6 rounded-xl sm:rounded-2xl mb-6 lg:mb-8 shadow-lg">
                 <p class="text-center text-sm sm:text-base font-medium">✓ Your message has been submitted successfully!</p>
             </div>
 
-            <!-- Submissions Table -->
+            
             <div class="bg-white/15 backdrop-blur-md p-4 sm:p-6 lg:p-8 rounded-2xl lg:rounded-3xl border border-white/20 shadow-2xl">
                 <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-4 sm:mb-6 gap-3 sm:gap-0">
                     <h3 class="text-xl sm:text-2xl font-bold text-white">Submitted Inquiries</h3>
@@ -241,7 +390,7 @@
                     </button>
                 </div>
                 
-                <!-- Desktop Table View -->
+                
                 <div class="hidden lg:block overflow-x-auto">
                     <table class="w-full text-white text-sm">
                         <thead>
@@ -264,7 +413,7 @@
                     </table>
                 </div>
 
-                <!-- Mobile Card View -->
+                
                 <div class="lg:hidden space-y-4" id="submissionsCardView">
                     <p class="text-center py-8 text-white/70">No submissions yet</p>
                 </div>
@@ -272,23 +421,23 @@
         </div>
     </section>
 
-    <!-- Footer -->
+    
     <footer class="bg-dark/80 backdrop-blur-md text-white/80 text-center py-6 sm:py-8 px-4 sm:px-5">
         <p class="text-xs sm:text-sm">&copy; 2024 Princess Makeup Artist. All rights reserved.</p>
     </footer>
 
-    <!-- JavaScript for Form Handling and Local Storage -->
+    
     <script>
-        // Load submissions on page load
+        
         document.addEventListener('DOMContentLoaded', function() {
             displaySubmissions();
         });
 
-        // Form submission handler
+        
         document.getElementById('contactForm').addEventListener('submit', function(e) {
             e.preventDefault();
             
-            // Get form values
+            
             const formData = {
                 id: Date.now(),
                 name: document.getElementById('name').value,
@@ -299,29 +448,29 @@
                 date: new Date().toLocaleString()
             };
             
-            // Get existing submissions from localStorage
+           
             let submissions = JSON.parse(localStorage.getItem('contactSubmissions')) || [];
             
-            // Add new submission
+            
             submissions.push(formData);
             
-            // Save to localStorage
+            
             localStorage.setItem('contactSubmissions', JSON.stringify(submissions));
             
-            // Show success message
+            
             const successMsg = document.getElementById('successMessage');
             successMsg.classList.remove('hidden');
             setTimeout(() => {
                 successMsg.classList.add('hidden');
             }, 5000);
             
-            // Reset form
+            
             this.reset();
             
-            // Refresh submissions display
+            
             displaySubmissions();
             
-            // Scroll to submissions table
+            
             setTimeout(() => {
                 document.querySelector('#contact .bg-white\\/15.backdrop-blur-md.p-4').scrollIntoView({ 
                     behavior: 'smooth', 
@@ -330,21 +479,21 @@
             }, 500);
         });
 
-        // Display submissions function
+        
         function displaySubmissions() {
             const submissions = JSON.parse(localStorage.getItem('contactSubmissions')) || [];
             const tableBody = document.getElementById('submissionsTableBody');
             const cardView = document.getElementById('submissionsCardView');
             
             if (submissions.length === 0) {
-                // Desktop view
+                
                 tableBody.innerHTML = '<tr><td colspan="8" class="text-center py-8 text-white/70">No submissions yet</td></tr>';
-                // Mobile view
+                
                 cardView.innerHTML = '<p class="text-center py-8 text-white/70">No submissions yet</p>';
                 return;
             }
             
-            // Desktop table view
+            
             tableBody.innerHTML = submissions.map((submission, index) => `
                 <tr class="border-b border-white/10 hover:bg-white/10 transition-colors">
                     <td class="py-3 px-4">${index + 1}</td>
@@ -364,7 +513,7 @@
                 </tr>
             `).join('');
             
-            // Mobile card view
+            
             cardView.innerHTML = submissions.map((submission, index) => `
                 <div class="bg-white/10 backdrop-blur-sm p-4 rounded-xl border border-white/20 space-y-2">
                     <div class="flex justify-between items-start">
@@ -387,7 +536,7 @@
             `).join('');
         }
 
-        // Delete single submission
+        
         function deleteSubmission(id) {
             if (confirm('Are you sure you want to delete this submission?')) {
                 let submissions = JSON.parse(localStorage.getItem('contactSubmissions')) || [];
@@ -397,14 +546,54 @@
             }
         }
 
-        // Clear all submissions
+        
         function clearAllSubmissions() {
             if (confirm('Are you sure you want to clear all submissions? This action cannot be undone.')) {
                 localStorage.removeItem('contactSubmissions');
                 displaySubmissions();
             }
         }
+
+        
+        function filterProjects(category) {
+            const projects = document.querySelectorAll('.project-card');
+            const buttons = document.querySelectorAll('.filter-btn');
+            
+            
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-white', 'text-primary');
+                btn.classList.add('bg-white/40', 'text-white');
+            });
+            
+            
+            event.target.classList.remove('bg-white/40', 'text-white');
+            event.target.classList.add('bg-white', 'text-primary');
+            
+            
+            projects.forEach(project => {
+                if (category === 'all') {
+                    project.style.display = 'block';
+                    setTimeout(() => {
+                        project.style.opacity = '1';
+                        project.style.transform = 'scale(1)';
+                    }, 10);
+                } else {
+                    if (project.dataset.category === category) {
+                        project.style.display = 'block';
+                        setTimeout(() => {
+                            project.style.opacity = '1';
+                            project.style.transform = 'scale(1)';
+                        }, 10);
+                    } else {
+                        project.style.opacity = '0';
+                        project.style.transform = 'scale(0.8)';
+                        setTimeout(() => {
+                            project.style.display = 'none';
+                        }, 300);
+                    }
+                }
+            });
+        }
     </script>
-    <script src="script.js"></script>
 </body>
 </html>
